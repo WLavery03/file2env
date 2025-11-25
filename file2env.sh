@@ -195,3 +195,7 @@ if [ "$OFILE" ]; then
   if ! printenv "$ENV" > /dev/null; then envVarMissing "$ENV"; fi
   printf "%s" "${!ENV}" | sed 's/@@NL@@/\n/g' >| "$OFILE"
 fi
+
+if [ ! "$IFILE" ] && [ ! "$OFILE" ]; then
+  printenv "$ENV"
+fi
